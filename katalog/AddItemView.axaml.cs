@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -88,7 +86,8 @@ public partial class AddItemView : UserControl
     private void SaveRecord(string title, int year, int rating)
     {
         string line = FormatLine(title, year, rating);
-        AppendToFiles(line);
+        string path = ResolveFilePath();
+        AppendToFile(path, line);
     }
 
     private string FormatLine(string title, int year, int rating)
@@ -97,85 +96,28 @@ public partial class AddItemView : UserControl
         return $"{cleanTitle};{year};{rating}";
     }
 
-    private void AppendToFiles(string line)
-    {
-        var targetPaths = ResolveTargetPaths();
-        foreach (var path in targetPaths)
-        {
-            AppendToFile(path, line);
-        }
-    }
-
-    private List<string> ResolveTargetPaths()
-    {
-        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        AddServicePath(paths);
-        AddWorkspacePath(paths);
-        AddWorkingDirectoryPath(paths);
-        AddBaseDirectoryPath(paths);
-
-        if (paths.Count == 0)
-        {
-            paths.Add(Path.Combine(Directory.GetCurrentDirectory(), "dane", "pozycje.txt"));
-        }
-
-        return paths.ToList();
-    }
-
-    private void AddServicePath(HashSet<string> paths)
+    private string ResolveFilePath()
     {
         var service = new PozycjaService();
-        string? path = service.ZnajdzPlikDanych();
-        if (!string.IsNullOrEmpty(path))
-        {
-            paths.Add(Path.GetFullPath(path));
-        }
-    }
-
-    private void AddWorkspacePath(HashSet<string> paths)
-    {
-        string? current = Directory.GetCurrentDirectory();
-        for (int i = 0; i < 5 && current != null; i++)
-        {
-            string candidate = Path.Combine(current, "dane", "pozycje.txt");
-            if (File.Exists(candidate))
-            {
-                paths.Add(Path.GetFullPath(candidate));
-            }
-            current = Directory.GetParent(current)?.FullName;
-        }
-    }
-
-    private void AddWorkingDirectoryPath(HashSet<string> paths)
-    {
-        string path = Path.Combine(Directory.GetCurrentDirectory(), "dane", "pozycje.txt");
-        if (File.Exists(path))
-        {
-            paths.Add(Path.GetFullPath(path));
-        }
-    }
-
-    private void AddBaseDirectoryPath(HashSet<string> paths)
-    {
-        string? current = AppContext.BaseDirectory;
-        for (int i = 0; i < 5 && current != null; i++)
-        {
-            string candidate = Path.Combine(current, "dane", "pozycje.txt");
-            if (File.Exists(candidate))
-            {
-                paths.Add(Path.GetFullPath(candidate));
-            }
-            current = Directory.GetParent(current)?.FullName;
-        }
+        return service.ZnajdzPlikDanych() ?? Path.Combine(Directory.GetCurrentDirectory(), "dane", "pozycje.txt");
     }
 
     private void AppendToFile(string path, string line)
-    {
-        EnsureDirectoryExists(path);
-        string content = File.Exists(path) ? File.ReadAllText(path, Encoding.UTF8) : string.Empty;
-        string prefix = NeedsLeadingNewline(content) ? Environment.NewLine : string.Empty;
-        File.AppendAllText(path, prefix + line + Environment.NewLine, new UTF8Encoding(false));
-    }
+{
+    string content = File.Exists(path)
+        ? File.ReadAllText(path, Encoding.UTF8)
+        : string.Empty;
+
+    string prefix = NeedsLeadingNewline(content)
+        ? Environment.NewLine
+        : string.Empty;
+
+    File.AppendAllText(
+        path,
+        prefix + line + Environment.NewLine,
+        new UTF8Encoding(false)
+    );
+}
 
     private void EnsureDirectoryExists(string path)
     {
