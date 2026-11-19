@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="550"
+             x:Class="katalog.DetailsView">
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="24">
+        <!-- Nagłówek ekranu szczegółów -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16" Spacing="4">
+            <TextBlock Text="Szczegóły pozycji"
+                       FontSize="24"
+                       FontWeight="Bold" />
+            <TextBlock Text="Szczegółowe informacje o wybranej pozycji z katalogu"
+                       FontSize="13"
+                       Opacity="0.7" />
+        </StackPanel>
+
+        <!-- Karta z informacjami o pozycji -->
+        <Border Grid.Row="1"
+                CornerRadius="8"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource SystemControlHighlightListLowBrush}"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                Padding="24">
+            <StackPanel Spacing="20">
+                <!-- Tytuł -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Tytuł pozycji"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Opacity="0.7" />
+                    <TextBlock x:Name="TitleTextBlock"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Border Height="1"
+                        Background="{DynamicResource SystemControlHighlightListLowBrush}" />
+
+                <!-- Rok wydania -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Rok wydania"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Opacity="0.7" />
+                    <TextBlock x:Name="YearTextBlock"
+                               FontSize="16"
+                               FontWeight="Medium" />
+                </StackPanel>
+
+                <Border Height="1"
+                        Background="{DynamicResource SystemControlHighlightListLowBrush}" />
+
+                <!-- Ocena -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Ocena"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Opacity="0.7" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border CornerRadius="16"
+                                Padding="12,6"
+                                Background="{DynamicResource SystemAccentColor}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="★"
+                                           Foreground="White"
+                                           FontSize="14"
+                                           FontWeight="Bold" />
+                                <TextBlock x:Name="RatingTextBlock"
+                                           Foreground="White"
+                                           FontSize="14"
+                                           FontWeight="Bold" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Dolny panel z przyciskiem powrotu -->
+        <Border Grid.Row="2"
+                Margin="0,16,0,0"
+                Padding="16,12"
+                CornerRadius="8"
+                Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBlock Grid.Column="0"
+                           Text="Wróć do listy pozycji katalogu."
+                           VerticalAlignment="Center"
+                           FontSize="13" />
+
+                <Button Grid.Column="1"
+                        Content="Powrót do listy"
+                        Click="OnBackButtonClick"
+                        Padding="16,8"
+                        FontWeight="SemiBold" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
