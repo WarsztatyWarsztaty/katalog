@@ -31,6 +31,34 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnAddClick(object? sender, RoutedEventArgs e)
+    {
+        ShowAdd();
+    }
+
+    private void ShowAdd()
+    {
+        _listContent ??= Content as Control;
+        var addView = new AddItemView();
+        addView.BackRequested += OnBackRequested;
+        addView.ItemSaved += OnItemSaved;
+        Content = addView;
+    }
+
+    private void OnItemSaved(object? sender, EventArgs e)
+    {
+        ShowList();
+        RefreshData();
+    }
+
+    private void RefreshData()
+    {
+        if (DataContext is MainWindowViewModel vm)
+        {
+            vm.WczytajDane();
+        }
+    }
+
     private void OnBackRequested(object? sender, EventArgs e)
     {
         ShowList();

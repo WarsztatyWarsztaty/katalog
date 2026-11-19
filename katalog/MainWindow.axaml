@@ -81,7 +81,7 @@
             </ListBox>
         </Border>
 
-        <!-- Dolny panel statusu / wyboru -->
+        <!-- Dolny panel statusu / akcji -->
         <Border Grid.Row="2"
                 Margin="0,16,0,0"
                 Padding="16,12"
@@ -93,14 +93,21 @@
                            VerticalAlignment="Center"
                            FontSize="13" />
 
-                <!-- Przycisk przejścia do szczegółów -->
-                <Button Grid.Column="1"
-                        Content="Pokaż szczegóły"
-                        IsEnabled="{Binding CzyWybranoPozycje}"
-                        Click="OnShowDetailsClick"
-                        Margin="12,0,0,0"
-                        Padding="16,8"
-                        FontWeight="SemiBold" />
+                <!-- Przyciski akcji -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            Margin="12,0,0,0">
+                    <Button Content="Dodaj pozycję"
+                            Click="OnAddClick"
+                            Padding="16,8"
+                            FontWeight="SemiBold" />
+                    <Button Content="Pokaż szczegóły"
+                            IsEnabled="{Binding CzyWybranoPozycje}"
+                            Click="OnShowDetailsClick"
+                            Padding="16,8"
+                            FontWeight="SemiBold" />
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>

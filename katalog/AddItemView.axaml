@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="550"
+             x:Class="katalog.AddItemView">
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="24">
+        <!-- Nagłówek ekranu dodawania -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16" Spacing="4">
+            <TextBlock Text="Nowa pozycja"
+                       FontSize="24"
+                       FontWeight="Bold" />
+            <TextBlock Text="Wprowadź dane nowej pozycji do katalogu"
+                       FontSize="13"
+                       Opacity="0.7" />
+        </StackPanel>
+
+        <!-- Karta z formularzem -->
+        <Border Grid.Row="1"
+                CornerRadius="8"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource SystemControlHighlightListLowBrush}"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                Padding="24">
+            <ScrollViewer>
+                <StackPanel Spacing="16">
+                    <!-- Tytuł -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Tytuł"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Opacity="0.7" />
+                        <TextBox x:Name="TitleTextBox"
+                                 PlaceholderText="Wpisz tytuł pozycji" />
+                    </StackPanel>
+
+                    <!-- Rok wydania -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Rok wydania"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Opacity="0.7" />
+                        <TextBox x:Name="YearTextBox"
+                                 PlaceholderText="np. 2021" />
+                    </StackPanel>
+
+                    <!-- Ocena -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Ocena"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Opacity="0.7" />
+                        <TextBox x:Name="RatingTextBox"
+                                 PlaceholderText="np. 8 (od 1 do 10)" />
+                    </StackPanel>
+
+                    <!-- Komunikat błędu -->
+                    <TextBlock x:Name="ErrorTextBlock"
+                               Foreground="Red"
+                               FontSize="13"
+                               IsVisible="False"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Dolny panel z przyciskami -->
+        <Border Grid.Row="2"
+                Margin="0,16,0,0"
+                Padding="16,12"
+                CornerRadius="8"
+                Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBlock Grid.Column="0"
+                           Text="Wypełnij formularz i kliknij Zapisz."
+                           VerticalAlignment="Center"
+                           FontSize="13" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Content="Powrót"
+                            Click="OnBackButtonClick"
+                            Padding="16,8"
+                            FontWeight="SemiBold" />
+                    <Button Content="Zapisz"
+                            Click="OnSaveButtonClick"
+                            Padding="16,8"
+                            FontWeight="SemiBold" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
