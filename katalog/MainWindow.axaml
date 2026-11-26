@@ -107,6 +107,12 @@
                             Click="OnShowDetailsClick"
                             Padding="16,8"
                             FontWeight="SemiBold" />
+                            <Button Content="Policz"
+        Click="OnCountClick"
+        Padding="16,8"
+        FontWeight="SemiBold" />
+<TextBlock Name="CountText"
+           VerticalAlignment="Center" />
                 </StackPanel>
             </Grid>
         </Border>

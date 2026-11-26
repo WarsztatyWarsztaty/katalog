@@ -1,4 +1,6 @@
+
 using System;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using katalog.ViewModels;
@@ -15,9 +17,10 @@ public partial class MainWindow : Window
         DataContext = new MainWindowViewModel();
     }
 
-    private void OnShowDetailsClick(object? sender, RoutedEventArgs e)
+    private void OnCountClick(object? sender, RoutedEventArgs e)
     {
-        ShowDetails();
+        var lines = File.ReadAllLines("dane/pozycje.txt");
+        CountText.Text = $"Pozycji w pliku: {lines.Length}";
     }
 
     private void ShowDetails()
