@@ -23,6 +23,11 @@ public partial class MainWindow : Window
         CountText.Text = $"Pozycji w pliku: {lines.Length}";
     }
 
+    private void OnShowDetailsClick(object? sender, RoutedEventArgs e)
+    {
+        ShowDetails();
+    }
+
     private void ShowDetails()
     {
         if (DataContext is MainWindowViewModel vm && vm.WybranaPozycja != null)
