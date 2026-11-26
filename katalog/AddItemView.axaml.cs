@@ -99,25 +99,26 @@ public partial class AddItemView : UserControl
     private string ResolveFilePath()
     {
         var service = new PozycjaService();
-        return service.ZnajdzPlikDanych() ?? Path.Combine(Directory.GetCurrentDirectory(), "dane", "pozycje.txt");
+        return service.ZnajdzPlikDanych();
     }
 
     private void AppendToFile(string path, string line)
-{
-    string content = File.Exists(path)
-        ? File.ReadAllText(path, Encoding.UTF8)
-        : string.Empty;
+    {
+        EnsureDirectoryExists(path);
+        string content = File.Exists(path)
+            ? File.ReadAllText(path, Encoding.UTF8)
+            : string.Empty;
 
-    string prefix = NeedsLeadingNewline(content)
-        ? Environment.NewLine
-        : string.Empty;
+        string prefix = NeedsLeadingNewline(content)
+            ? Environment.NewLine
+            : string.Empty;
 
-    File.AppendAllText(
-        path,
-        prefix + line + Environment.NewLine,
-        new UTF8Encoding(false)
-    );
-}
+        File.AppendAllText(
+            path,
+            prefix + line + Environment.NewLine,
+            new UTF8Encoding(false)
+        );
+    }
 
     private void EnsureDirectoryExists(string path)
     {
